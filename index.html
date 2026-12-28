@@ -694,6 +694,45 @@
         body.is-exporting .pdf-page .sub-section-divider { font-size: var(--f) !important; text-align: right; }
         body.is-exporting .pdf-page table + table { margin-top: 28px !important; }
         .pdf-page .locked::after { display: none !important; }
+
+        /* تقارير المعاملات */
+        #muamalat { margin-top: 26px; padding-top: 16px; border-top: 2px solid var(--primary); }
+        #muamalat h2 { text-align: center; color: var(--primary); font-size: 20px; font-weight: 900; margin: 0 0 12px; }
+        #muamalat .controls-card { display: flex; flex-direction: column; gap: 10px; }
+        .m-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .m-fields label:first-child { grid-column: 1 / -1; }
+        .m-fields label { font-size: 12px; font-weight: 800; color: var(--primary); min-width: 0; }
+        .m-fields input { display: block; width: 100%; height: 38px; margin-top: 3px; text-align: center; font-weight: 700;
+            border: 1px solid #b7e4c7; border-radius: 10px; }
+        #mPdfBtn { width: 100%; height: 44px; }
+        .m-table { table-layout: fixed; }
+        .m-table col.m-item { width: 36%; }
+        @media (max-width: 700px) { body:not(.is-exporting) .m-table th:not(.section-header) { font-size: 7.5px; } }
+        body:not(.is-exporting) .m-table th.section-header { font-size: 13px; }
+        .m-cell { cursor: pointer; user-select: none; font-weight: 800; text-align: center; height: 34px; position: relative; }
+        body:not(.is-exporting) .m-cell { font-size: 8.5px; }
+        .m-cell.locked { cursor: not-allowed; }
+        .m-cell.locked::after { content: "🔒"; font-size: 7px; position: absolute; top: 1px; left: 1px; opacity: .7; }
+        .m-cell.r-good { background: #15803d; color: #fff; }
+        .m-cell.r-medium { background: #f59e0b; color: #451a03; }
+        .m-cell.r-weak { background: #b91c1c; color: #fff; }
+        .m-cell.r-unavailable { background: #475569; color: #fff; }
+        @media (min-width: 768px) { body:not(.is-exporting) .m-cell { font-size: 13px; } }
+        .pdf-page.land { width: 1123px; height: 793px; }
+        body.is-exporting .pdf-page .m-table col.m-item { width: 50%; }
+        /* PDF المعاملات: اسم وتاريخ واضحين وجدول أكبر */
+        .pdf-page.land { padding: 18px 22px 10px; }
+        .land .pdf-head { border: 0; padding-bottom: 8px; }
+        .land .pdf-head b { font-size: 22px; line-height: 1.4; }
+        .m-info { display: flex; gap: 12px; margin-top: 4px; }
+        .m-info div { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 2px 12px 12px;
+            border: 2px solid var(--primary); border-radius: 10px; background: #fff; color: var(--primary); }
+        .m-info div { flex: 1 1 0; min-width: 0; }
+        .m-info i { font-style: normal; font-size: 16px; font-weight: 700; line-height: 1.6; }
+        .m-info em { font-style: normal; font-size: 22px; font-weight: 900; line-height: 1.6; color: #000; }
+        body.is-exporting .pdf-page.land td, body.is-exporting .pdf-page.land th { border: 1.5px solid #1b4332 !important; }
+        body.is-exporting .pdf-page.land th, body.is-exporting .pdf-page.land .m-cell { font-size: calc(var(--f) - 1px) !important; font-weight: 800; }
+        body.is-exporting .pdf-page.land th.section-header { font-size: calc(var(--f) + 3px) !important; }
     </style>
 </head>
 <body> 
@@ -745,8 +784,8 @@
                 </div>
 
                 <div class="btn-group">
-                    <button class="btn btn-pdf" onclick="exportPDF()">تصدير PDF</button>
-                    <button class="btn btn-reset" onclick="confirmReset()">إعادة الضبط</button>
+                    <button class="btn btn-pdf" onclick="exportPDF()">تصدير PDF للعبادات</button>
+                    <button class="btn btn-reset" onclick="confirmReset()">إعادة ضبط الكل</button>
                 </div>
             </div>
             
@@ -770,6 +809,29 @@
 
     <div id="tablesContainer"></div>
 
+    <section id="muamalat">
+        <h2>تقارير المعاملات</h2>
+        <div class="controls-card">
+            <div class="m-fields">
+                <label>رقم الأسبوع<input type="text" id="mWeek" inputmode="numeric" oninput="syncWeek(this.value)"></label>
+                <label>اسم الطالبة<input type="text" id="studentName" oninput="mSave()"></label>
+                <label>التاريخ<input type="text" id="reportDate" oninput="mSave()"></label>
+            </div>
+            <button class="btn btn-pdf" id="mPdfBtn" onclick="exportMuamalat()">تصدير PDF للمعاملات</button>
+            <div class="legend-box">
+                <div class="legend-title"><span>💡 طريقة التسجيل:</span></div>
+                <div class="legend-steps">
+                    <span class="legend-step-item">جيد</span><span class="legend-arrow">◄</span>
+                    <span class="legend-step-item">متوسط</span><span class="legend-arrow">◄</span>
+                    <span class="legend-step-item">ضعيف</span><span class="legend-arrow">◄</span>
+                    <span class="legend-step-item">غير متاح</span>
+                </div>
+                <p>🔒 تنبيه: الخلية المسجلة تُقفل بعد إغلاق الصفحة أو إعادة فتحها، ولا تُفتح إلا من زر "إعادة ضبط الكل" بالأعلى.</p>
+            </div>
+        </div>
+        <div id="mTables"></div>
+    </section>
+
     <div class="quran-box" id="quranBoxSection">
         <p class="quran-text">
             ﴿ يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ ﴾
@@ -785,7 +847,7 @@
     <div class="custom-dialog">
         <div class="text-3xl mb-2">⚠️</div>
         <h3 class="text-xl font-black text-gray-800 mb-3">تأكيد إعادة الضبط الشامل</h3>
-        <p class="text-gray-700 mb-6 font-semibold text-base leading-relaxed">هل أنتِ متأكدة تماماً من مسح جميع التحديدات والإنجازات المسجلة وإلغاء قفل الخلايا؟</p>
+        <p class="text-gray-700 mb-6 font-semibold text-base leading-relaxed">هل أنتِ متأكدة تماماً من مسح كل التحديدات في العبادات والمعاملات وإلغاء قفل الخلايا؟</p>
         <div class="flex justify-center gap-4">
             <button onclick="executeReset()" class="btn btn-reset py-3 px-6 text-base font-bold">نعم، مسح الكل</button>
             <button onclick="closeConfirmModal()" class="btn bg-gray-200 text-gray-800 py-3 px-6 text-base font-bold">إلغاء</button>
@@ -1088,6 +1150,7 @@
     function saveWeekNumber() {
         const val = document.getElementById('weekNumber').value;
         localStorage.setItem('saved_week_number', val);
+        document.getElementById('mWeek').value = val;
     }
 
     function restoreWeekNumber() {
@@ -1133,11 +1196,16 @@
         localStorage.clear();
         document.getElementById('weekNumber').value = '';
         buildTable();
+        mReset();
         closeConfirmModal();
     } 
 
-    async function exportPDF() {
-        const btn = document.querySelector('.btn-pdf');
+    function exportPDF() {
+        return savePdf(document.querySelector('.btn-pdf'), 'تقرير_محاسبة_العبادات.pdf', [794, 1123], buildPdfPages);
+    }
+
+    async function savePdf(btn, filename, format, build) {
+        const label = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'جاري التجهيز...';
         const holder = document.createElement('div');
@@ -1146,14 +1214,14 @@
             await document.fonts.ready;
             document.body.classList.add('is-exporting');
             document.body.appendChild(holder);
-            const pages = buildPdfPages(holder);
+            const pages = build(holder);
             pages.forEach(page => { splitWords(page); fitPage(page); });
             const opt = {
                 margin: 0,
-                filename: 'تقرير_محاسبة_العبادات.pdf',
+                filename: filename,
                 image: { type: 'jpeg', quality: 0.95 },
                 html2canvas: { scale: 2, scrollX: 0, scrollY: 0 },
-                jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] }
+                jsPDF: { unit: 'px', format: format, orientation: format[0] > format[1] ? 'landscape' : 'portrait', hotfixes: ['px_scaling'] }
             };
             let job = html2pdf().set(opt).from(pages[0]).toPdf();
             pages.slice(1).forEach(page => {
@@ -1168,7 +1236,7 @@
             holder.remove();
             document.body.classList.remove('is-exporting');
             btn.disabled = false;
-            btn.textContent = 'تصدير PDF';
+            btn.textContent = label;
         }
     }
 
@@ -1220,9 +1288,10 @@
     function fitPage(page) {
         const body = page.querySelector('.pdf-body');
         const content = page.querySelector('.pdf-content');
-        for (let size = 15; size >= 8; size -= 0.5) {
+        const land = page.classList.contains('land');
+        for (let size = land ? 17 : 15; size >= 8; size -= 0.5) {
             page.style.setProperty('--f', size + 'px');
-            for (let row = Math.round(size * 3.2); row >= Math.round(size * 1.9); row -= 2) {
+            for (let row = land ? 52 : Math.round(size * 3.2); row >= Math.round(size * 1.9); row -= 2) {
                 page.style.setProperty('--h', row + 'px');
                 if (content.offsetHeight <= body.clientHeight) return;
             }
@@ -1233,6 +1302,7 @@
         buildTable();
     };
 </script> 
+<script src="muamalat.js"></script>
 
 <p style="text-align:center;margin:14px 0 4px"><a href="privacy.html" style="color:#2d6a4f;font-size:13px;text-decoration:underline">سياسة الخصوصية</a></p>
 <script>
