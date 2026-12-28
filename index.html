@@ -8,7 +8,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#1b4332">
     <link rel="icon" href="icon-192.png">
-    <script src="jspdf.umd.min.js"></script>
+    <script src="html2pdf.bundle.min.js"></script>
 
     <style>
         :root {
@@ -630,27 +630,77 @@
             body:not(.is-exporting) .sub-text { font-size: 10px; }
             .container-custom { padding: 12px 4px; }
         }
+
+        /* الهيدر */
+        header { margin-bottom: 14px; padding-bottom: 12px; }
+        header .logo { display: block; width: 112px; height: auto; margin: 0 auto 8px; }
+        header h1 { font-size: 19px; line-height: 1.5; margin: 0 0 4px; text-wrap: balance; }
+        header p { font-size: 14px; line-height: 1.7; margin: 0; }
+        body.is-exporting header .logo { width: 70px; margin-bottom: 2px; }
+        @media (min-width: 768px) {
+            header .logo { width: 140px; }
+            header h1 { font-size: 28px; }
+            header p { font-size: 18px; }
+        }
+
+        /* المسافات */
+        .main-stats-header { margin-bottom: 10px; padding: 10px 14px; }
+        .sections-stats-grid { gap: 8px; margin-bottom: 14px; }
+        .controls-card { padding: 12px; margin-bottom: 14px; }
+        .actions, .top-ctrl-group { gap: 10px; }
+
+        /* رقم الأسبوع */
+        .week-input-box { width: 100%; justify-content: space-between; background: var(--accent-bg);
+            border-radius: 12px; padding: 6px 6px 6px 6px; padding-inline-start: 14px; font-size: 14px; }
+        .week-input-box input { width: 76px; height: 36px; text-align: center; font-size: 17px;
+            font-weight: 800; color: var(--primary); background: #fff; border: 1px solid #b7e4c7; border-radius: 9px; }
+
+        /* الأزرار */
+        .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .top-ctrl-group .btn { height: 44px; padding: 0 10px; border-radius: 12px; font-size: 14px; }
+        .btn-pdf { border: 1.5px solid var(--primary); }
+        .top-ctrl-group .btn-reset { background: #fff; border: 1.5px solid #d99aa1; }
+        @media (min-width: 768px) {
+            .week-input-box { width: auto; gap: 16px; }
+            .btn-group { width: 320px; }
+        }
+
+        /* طريقة التسجيل */
+        .legend-box { padding: 8px; gap: 5px; margin-top: 0; border-width: 1px; border-color: #b7e4c7; }
+        .legend-title { font-size: 11.5px; }
+        .legend-steps { font-size: 10px; gap: 3px; justify-content: center; }
+        .legend-step-item { padding: 1px 5px; box-shadow: none; }
+        .legend-box p { font-size: 10px; line-height: 1.6; margin: 0; padding: 4px 6px;
+            background: #fffbeb; color: #92400e; border-radius: 6px; font-weight: 700; }
+
+        /* صفحات الـ PDF */
+        .pdf-page { width: 794px; height: 1121px; padding: 30px 34px 18px; background: #fff; direction: rtl;
+            display: flex; flex-direction: column; overflow: hidden; }
+        .pdf-page * { letter-spacing: normal; transition: none !important; }
+        .pdf-head { text-align: center; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
+        .pdf-head img { display: block; width: 82px; height: 68px; object-fit: contain; margin: 0 auto; }
+        .pdf-head b { display: block; font-size: 19px; color: var(--primary); }
+        .pdf-head em { display: block; font-style: normal; font-size: 14px; font-weight: 700; color: var(--primary-light); }
+        .pdf-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+        .pdf-content { display: flow-root; }
+        .pdf-foot { text-align: center; font-size: 11px; color: #6b7280; direction: ltr; }
+        body.is-exporting .pdf-page table { table-layout: fixed !important; width: 100% !important; margin: 0 0 14px !important; }
+        body.is-exporting .pdf-page table { margin: 0 !important; }
+        body.is-exporting .pdf-page th, body.is-exporting .pdf-page td { font-size: calc(var(--f) - 2px) !important; padding: 0 3px calc(var(--f) * .5) !important;
+            height: var(--h) !important; line-height: 1.35 !important; border: 1px solid #52796a !important; vertical-align: middle; }
+        body.is-exporting .pdf-page th.section-header { font-size: calc(var(--f) + 2px) !important; text-align: center; }
+        body.is-exporting .pdf-page .item-name { font-size: var(--f) !important; text-align: right; padding-right: 10px !important; }
+        body.is-exporting .pdf-page .sub-text { font-size: calc(var(--f) - 2px) !important; }
+        body.is-exporting .pdf-page .sub-section-divider { font-size: var(--f) !important; text-align: right; }
+        body.is-exporting .pdf-page table + table { margin-top: 28px !important; }
+        .pdf-page .locked::after { display: none !important; }
     </style>
-<style>
-/* ترتيب أزرار التحكم */
-.controls-card .actions, .controls-card .top-ctrl-group{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:560px;margin:0 auto}
-.controls-card .week-input-box{display:flex;align-items:center;gap:10px;width:100%}
-.controls-card .week-input-box label{white-space:nowrap;font-size:17px;font-weight:900;margin:0}
-.controls-card #weekNumber{flex:1;min-width:0;width:auto;height:48px;font-size:18px;text-align:center}
-.controls-card .btn-group{display:grid;grid-template-columns:3fr 2fr;gap:10px;width:100%}
-.controls-card .btn{width:100%;height:52px;justify-content:center;font-size:17px;border-radius:14px;margin:0}
-.controls-card .btn-reset{font-size:14px;white-space:nowrap;background:#fff;border:2px solid #d9a0a6;color:#842029}
-.legend-box{width:100%;max-width:560px;margin:12px auto 0}
-.legend-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
-.legend-step-item{height:100%;margin:0}
-.legend-arrow{display:none}
-.legend-step-item{text-align:center;font-size:13px;padding:8px 2px;display:flex;align-items:center;justify-content:center}
-</style>
 </head>
 <body> 
 
 <div class="container-custom" id="pdfContent">
     <header>
+        <img class="logo" src="logo.png" alt="شعار مدرسة الترابط الإيمانية">
         <h1>تقرير المحاسبة الأسبوعي للعبادات والطاعات</h1>
         <p id="hadithText">قال رسول الله ﷺ: «أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»</p>
     </header> 
@@ -690,13 +740,13 @@
         <div class="actions">
             <div class="top-ctrl-group">
                 <div class="week-input-box">
-                    <label for="weekNumber">رقم الأسبوع :</label>
-                    <input type="text" id="weekNumber" placeholder="أدخل الرقم" oninput="saveWeekNumber()">
+                    <label for="weekNumber">رقم الأسبوع</label>
+                    <input type="text" id="weekNumber" inputmode="numeric" placeholder="..." oninput="saveWeekNumber()">
                 </div>
 
                 <div class="btn-group">
-                    <button class="btn btn-pdf" onclick="exportPDF()">📄 تصدير PDF</button>
-                    <button class="btn btn-reset" onclick="confirmReset()">🔄 إعادة الضبط</button>
+                    <button class="btn btn-pdf" onclick="exportPDF()">تصدير PDF</button>
+                    <button class="btn btn-reset" onclick="confirmReset()">إعادة الضبط</button>
                 </div>
             </div>
             
@@ -1086,13 +1136,105 @@
         closeConfirmModal();
     } 
 
+    async function exportPDF() {
+        const btn = document.querySelector('.btn-pdf');
+        btn.disabled = true;
+        btn.textContent = 'جاري التجهيز...';
+        const holder = document.createElement('div');
+        holder.style.cssText = 'position:absolute;top:0;left:-10000px;width:794px';
+        try {
+            await document.fonts.ready;
+            document.body.classList.add('is-exporting');
+            document.body.appendChild(holder);
+            const pages = buildPdfPages(holder);
+            pages.forEach(page => { splitWords(page); fitPage(page); });
+            const opt = {
+                margin: 0,
+                filename: 'تقرير_محاسبة_العبادات.pdf',
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { scale: 2, scrollX: 0, scrollY: 0 },
+                jsPDF: { unit: 'px', format: [794, 1123], hotfixes: ['px_scaling'] }
+            };
+            let job = html2pdf().set(opt).from(pages[0]).toPdf();
+            pages.slice(1).forEach(page => {
+                job = job.get('pdf').then(pdf => pdf.addPage())
+                    .from(page).toContainer().toCanvas().toPdf();
+            });
+            await job.save();
+        } catch (err) {
+            btn.textContent = 'تعذّر التصدير، حاولي مرة أخرى';
+            await new Promise(r => setTimeout(r, 2500));
+        } finally {
+            holder.remove();
+            document.body.classList.remove('is-exporting');
+            btn.disabled = false;
+            btn.textContent = 'تصدير PDF';
+        }
+    }
+
+    // رسم كل كلمة لوحدها عشان المسافات بين الكلمات ما تضيعش في الملف
+    function splitWords(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+            if (!node.textContent.trim() || node.parentElement.closest('colgroup')) return;
+            const parts = node.textContent.split(/(\s+)/).filter(Boolean).map(part => {
+                if (!part.trim()) return document.createTextNode(part);
+                const span = document.createElement('span');
+                span.textContent = '\u200F' + part + '\u200F';
+                return span;
+            });
+            node.replaceWith(...parts);
+        });
+    }
+
+    // توزيع الجداول على صفحات A4 من غير ما ينقسم أي صف
+    function buildPdfPages(holder) {
+        const week = document.getElementById('weekNumber').value.trim();
+        const tables = Array.from(document.querySelectorAll('#tablesContainer table'));
+        // الأقسام اللي في كل صفحة: ٤ و٥ مع بعض، و٦ و٧ مع بعض
+        const groups = [[0], [1], [2], [3, 4], [5, 6]];
+        return groups.map((group, index) => {
+            const page = document.createElement('div');
+            page.className = 'pdf-page';
+            page.innerHTML = '<div class="pdf-body"><div class="pdf-content"></div></div><div class="pdf-foot"></div>';
+            if (index === 0) {
+                page.insertAdjacentHTML('afterbegin', '<div class="pdf-head"><img src="logo.png" alt=""><b>تقرير المحاسبة الأسبوعي للعبادات والطاعات</b><em></em></div>');
+                page.querySelector('.pdf-head em').textContent = 'رقم الأسبوع: ' + (week || '........');
+            }
+            page.querySelector('.pdf-foot').textContent = (index + 1) + ' / ' + groups.length;
+            group.forEach(n => {
+                const table = document.createElement('table');
+                table.innerHTML = '<colgroup><col style="width:44%">' + '<col style="width:8%">'.repeat(7) + '</colgroup><tbody></tbody>';
+                Array.from(tables[n].rows).forEach(r => table.tBodies[0].appendChild(r.cloneNode(true)));
+                page.querySelector('.pdf-content').appendChild(table);
+            });
+            holder.appendChild(page);
+            fitPage(page);
+            return page;
+        });
+    }
+
+    // أكبر مقاس خط وصفوف يخلي القسم كله في صفحة واحدة
+    function fitPage(page) {
+        const body = page.querySelector('.pdf-body');
+        const content = page.querySelector('.pdf-content');
+        for (let size = 15; size >= 8; size -= 0.5) {
+            page.style.setProperty('--f', size + 'px');
+            for (let row = Math.round(size * 3.2); row >= Math.round(size * 1.9); row -= 2) {
+                page.style.setProperty('--h', row + 'px');
+                if (content.offsetHeight <= body.clientHeight) return;
+            }
+        }
+    }
+
     window.onload = function() {
         buildTable();
     };
 </script> 
 
 <p style="text-align:center;margin:14px 0 4px"><a href="privacy.html" style="color:#2d6a4f;font-size:13px;text-decoration:underline">سياسة الخصوصية</a></p>
-<script src="pdf.js"></script>
 <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
