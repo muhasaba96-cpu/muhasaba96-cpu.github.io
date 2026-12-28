@@ -631,6 +631,21 @@
             .container-custom { padding: 12px 4px; }
         }
     </style>
+<style>
+/* ترتيب أزرار التحكم */
+.controls-card .actions, .controls-card .top-ctrl-group{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:560px;margin:0 auto}
+.controls-card .week-input-box{display:flex;align-items:center;gap:10px;width:100%}
+.controls-card .week-input-box label{white-space:nowrap;font-size:17px;font-weight:900;margin:0}
+.controls-card #weekNumber{flex:1;min-width:0;width:auto;height:48px;font-size:18px;text-align:center}
+.controls-card .btn-group{display:grid;grid-template-columns:3fr 2fr;gap:10px;width:100%}
+.controls-card .btn{width:100%;height:52px;justify-content:center;font-size:17px;border-radius:14px;margin:0}
+.controls-card .btn-reset{font-size:14px;white-space:nowrap;background:#fff;border:2px solid #d9a0a6;color:#842029}
+.legend-box{width:100%;max-width:560px;margin:12px auto 0}
+.legend-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
+.legend-step-item{height:100%;margin:0}
+.legend-arrow{display:none}
+.legend-step-item{text-align:center;font-size:13px;padding:8px 2px;display:flex;align-items:center;justify-content:center}
+</style>
 </head>
 <body> 
 
@@ -1078,7 +1093,6 @@
 
 <p style="text-align:center;margin:14px 0 4px"><a href="privacy.html" style="color:#2d6a4f;font-size:13px;text-decoration:underline">سياسة الخصوصية</a></p>
 <script src="pdf.js"></script>
-<script src="ux.js"></script>
 <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
