@@ -8,7 +8,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#1b4332">
     <link rel="icon" href="icon-192.png">
-    <script src="html2pdf.bundle.min.js"></script>
+    <script src="jspdf.umd.min.js"></script>
 
     <style>
         :root {
@@ -1071,46 +1071,14 @@
         closeConfirmModal();
     } 
 
-    function exportPDF() {
-        document.body.classList.add('is-exporting');
-
-        const statsHeader = document.querySelector('.main-stats-header');
-        const statsGrid = document.querySelector('.sections-stats-grid');
-        const controlsCard = document.querySelector('.controls-card');
-        const hadith = document.getElementById('hadithText');
-        const quranBox = document.getElementById('quranBoxSection');
-
-        if (statsHeader) statsHeader.style.display = 'none';
-        if (statsGrid) statsGrid.style.display = 'none';
-        if (controlsCard) controlsCard.style.display = 'none';
-        if (hadith) hadith.style.display = 'none';
-        if (quranBox) quranBox.style.display = 'none';
-
-        const element = document.getElementById('pdfContent');
-        const opt = {
-            margin:       [4, 4, 4, 4],
-            filename:     'تقرير_محاسبة_العبادات.pdf',
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2, useCORS: true },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-
-        html2pdf().from(element).set(opt).save().then(() => {
-            document.body.classList.remove('is-exporting');
-            if (statsHeader) statsHeader.style.display = 'flex';
-            if (statsGrid) statsGrid.style.display = 'grid';
-            if (controlsCard) controlsCard.style.display = 'block';
-            if (hadith) hadith.style.display = 'block';
-            if (quranBox) quranBox.style.display = 'block';
-        });
-    } 
-
     window.onload = function() {
         buildTable();
     };
 </script> 
 
 <p style="text-align:center;margin:14px 0 4px"><a href="privacy.html" style="color:#2d6a4f;font-size:13px;text-decoration:underline">سياسة الخصوصية</a></p>
+<script src="pdf.js"></script>
+<script src="ux.js"></script>
 <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
