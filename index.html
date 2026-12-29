@@ -733,6 +733,20 @@
         body.is-exporting .pdf-page.land td, body.is-exporting .pdf-page.land th { border: 1.5px solid #1b4332 !important; }
         body.is-exporting .pdf-page.land th, body.is-exporting .pdf-page.land .m-cell { font-size: calc(var(--f) - 1px) !important; font-weight: 800; }
         body.is-exporting .pdf-page.land th.section-header { font-size: calc(var(--f) + 3px) !important; }
+
+        /* خانات البيانات فوق */
+        .info-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+        .info-fields label { display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: center;
+            font-size: 12px; font-weight: 800; color: var(--primary); }
+        .info-fields input { width: 100%; height: 42px; padding: 0 4px; text-align: center; font-size: 14px; font-weight: 700;
+            background: #fff; border: 1.5px solid var(--primary-light); border-radius: 10px; }
+        @media (min-width: 768px) { .info-fields { flex: 1 1 420px; width: auto; } .info-fields label { font-size: 14px; } }
+        /* تصغير بوكسات التنبيه */
+        .controls-card .legend-box { padding: 5px 6px; gap: 3px; }
+        .controls-card .legend-title { font-size: 10px; }
+        .controls-card .legend-steps { font-size: 8.5px; gap: 2px; line-height: 1.4; }
+        .controls-card .legend-step-item { padding: 0 4px; }
+        .controls-card .legend-box p { font-size: 8.5px; line-height: 1.5; padding: 2px 5px; }
     </style>
 </head>
 <body> 
@@ -778,9 +792,10 @@
     <div class="controls-card">
         <div class="actions">
             <div class="top-ctrl-group">
-                <div class="week-input-box">
-                    <label for="weekNumber">رقم الأسبوع</label>
-                    <input type="text" id="weekNumber" inputmode="numeric" placeholder="..." oninput="saveWeekNumber()">
+                <div class="info-fields">
+                    <label>اسم الطالبة<input type="text" id="studentName" oninput="mSave()"></label>
+                    <label>التاريخ<input type="text" id="reportDate" oninput="mSave()"></label>
+                    <label>رقم الأسبوع<input type="text" id="weekNumber" inputmode="numeric" oninput="saveWeekNumber()"></label>
                 </div>
 
                 <div class="btn-group">
@@ -812,11 +827,6 @@
     <section id="muamalat">
         <h2>تقارير المعاملات</h2>
         <div class="controls-card">
-            <div class="m-fields">
-                <label>رقم الأسبوع<input type="text" id="mWeek" inputmode="numeric" oninput="syncWeek(this.value)"></label>
-                <label>اسم الطالبة<input type="text" id="studentName" oninput="mSave()"></label>
-                <label>التاريخ<input type="text" id="reportDate" oninput="mSave()"></label>
-            </div>
             <button class="btn btn-pdf" id="mPdfBtn" onclick="exportMuamalat()">تصدير PDF للمعاملات</button>
             <div class="legend-box">
                 <div class="legend-title"><span>💡 طريقة التسجيل:</span></div>
@@ -1150,7 +1160,6 @@
     function saveWeekNumber() {
         const val = document.getElementById('weekNumber').value;
         localStorage.setItem('saved_week_number', val);
-        document.getElementById('mWeek').value = val;
     }
 
     function restoreWeekNumber() {

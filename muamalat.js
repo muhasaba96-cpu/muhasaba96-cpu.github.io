@@ -98,17 +98,10 @@ function mRender() {
     });
 }
 
-// رقم الأسبوع واحد للعبادات والمعاملات
-function syncWeek(value) {
-    document.getElementById('weekNumber').value = value;
-    localStorage.setItem('saved_week_number', value);
-}
-
 // تستدعى من زرار إعادة الضبط اللي فوق (الاسم والتاريخ بيفضلوا)
 function mReset() {
     mData.ratings = {};
     mLocked.clear();
-    document.getElementById('mWeek').value = '';
     mSave();
     mRender();
 }
@@ -116,7 +109,7 @@ function mReset() {
 async function exportMuamalat() {
     const name = document.getElementById('studentName').value.trim();
     const date = document.getElementById('reportDate').value.trim();
-    const week = document.getElementById('mWeek').value.trim();
+    const week = document.getElementById('weekNumber').value.trim();
     await savePdf(document.getElementById('mPdfBtn'), 'تقارير_المعاملات_' + (name || 'طالبة') + '.pdf', [1123, 794], holder =>
         reportsData.map((report, index) => {
             const page = document.createElement('div');
@@ -154,5 +147,4 @@ async function exportMuamalat() {
         mSave();
     });
     mRender();
-    document.getElementById('mWeek').value = localStorage.getItem('saved_week_number') || '';
 })();
