@@ -1216,6 +1216,7 @@
     async function savePdf(btn, filename, format, build) {
         const label = btn.textContent;
         btn.disabled = true;
+        const scrollBefore = window.scrollY;
         btn.textContent = 'جاري التجهيز...';
         const holder = document.createElement('div');
         holder.style.cssText = 'position:absolute;top:0;left:-10000px;width:794px';
@@ -1223,13 +1224,14 @@
             await document.fonts.ready;
             document.body.classList.add('is-exporting');
             document.body.appendChild(holder);
+            window.scrollTo(0, 0);
             const pages = build(holder);
             pages.forEach(page => { splitWords(page); fitPage(page); });
             const opt = {
                 margin: 0,
                 filename: filename,
                 image: { type: 'jpeg', quality: 0.95 },
-                html2canvas: { scale: 2, scrollX: 0, scrollY: 0 },
+                html2canvas: { scale: 2, scrollX: 0, scrollY: 0, ignoreElements: el => el.id === 'pdfContent' },
                 jsPDF: { unit: 'px', format: format, orientation: format[0] > format[1] ? 'landscape' : 'portrait', hotfixes: ['px_scaling'] }
             };
             let job = html2pdf().set(opt).from(pages[0]).toPdf();
@@ -1243,6 +1245,7 @@
             await new Promise(r => setTimeout(r, 2500));
         } finally {
             holder.remove();
+            window.scrollTo(0, scrollBefore);
             document.body.classList.remove('is-exporting');
             btn.disabled = false;
             btn.textContent = label;
