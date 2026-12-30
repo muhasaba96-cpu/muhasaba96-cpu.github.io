@@ -1227,19 +1227,7 @@
             window.scrollTo(0, 0);
             const pages = build(holder);
             pages.forEach(page => { splitWords(page); fitPage(page); });
-            const opt = {
-                margin: 0,
-                filename: filename,
-                image: { type: 'jpeg', quality: 0.95 },
-                html2canvas: { scale: 2, scrollX: 0, scrollY: 0, ignoreElements: el => el.id === 'pdfContent' },
-                jsPDF: { unit: 'px', format: format, orientation: format[0] > format[1] ? 'landscape' : 'portrait', hotfixes: ['px_scaling'] }
-            };
-            let job = html2pdf().set(opt).from(pages[0]).toPdf();
-            pages.slice(1).forEach(page => {
-                job = job.get('pdf').then(pdf => pdf.addPage())
-                    .from(page).toContainer().toCanvas().toPdf();
-            });
-            await job.save();
+            await downloadPdf(pages, filename, format);
         } catch (err) {
             btn.textContent = 'تعذّر التصدير، حاولي مرة أخرى';
             await new Promise(r => setTimeout(r, 2500));
@@ -1314,6 +1302,7 @@
         buildTable();
     };
 </script> 
+<script src="pdf.js"></script>
 <script src="muamalat.js"></script>
 
 <p style="text-align:center;margin:14px 0 4px"><a href="privacy.html" style="color:#2d6a4f;font-size:13px;text-decoration:underline">سياسة الخصوصية</a></p>
