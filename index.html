@@ -747,6 +747,15 @@
         .controls-card .legend-steps { font-size: 8.5px; gap: 2px; line-height: 1.4; }
         .controls-card .legend-step-item { padding: 0 4px; }
         .controls-card .legend-box p { font-size: 8.5px; line-height: 1.5; padding: 2px 5px; }
+        .m-note { margin: 10px 8px 18px; font-size: 13px; line-height: 1.9; font-weight: 700; color: #111; text-align: right; }
+        .pdf-page .m-note { margin: 14px 10px 0; font-size: 16px; }
+        .m-head { margin: 18px 8px 8px; font-size: 15px; font-weight: 900; color: #111; text-align: right; }
+        .pdf-page .m-head { margin: 0 6px 8px; font-size: 18px; }
+        .pdf-page table + .m-head { margin-top: 26px; }
+        /* عنوان حق الخلق والجدولين المنفصلين */
+        .group-title { text-align: center; color: var(--primary); font-size: 16px; font-weight: 900; margin: 18px 0 10px;
+            padding-bottom: 4px; border-bottom: 2px solid var(--primary); }
+        .pdf-page .group-title { font-size: 19px; margin: 30px 0 14px; }
     </style>
 </head>
 <body> 
@@ -825,7 +834,6 @@
     <div id="tablesContainer"></div>
 
     <section id="muamalat">
-        <h2>تقارير المعاملات</h2>
         <div class="controls-card">
             <button class="btn btn-pdf" id="mPdfBtn" onclick="exportMuamalat()">تصدير PDF للمعاملات</button>
             <div class="legend-box">
@@ -871,7 +879,9 @@
             pdfPageGroup: 1,
             sections: [
                 {
-                    sectionTitle: "1. الصلاة والسنن والأعمال اليومية (العبادات الجارحية)",
+                    heading: "• تقارير الطاعات المتعلقة بحق الله عز وجل:",
+                    headingClass: "m-head",
+                    sectionTitle: "ب. تقرير العبادات الجارحية",
                     secKey: "p",
                     items: [
                         { type: "divider", title: "• أولاً: الفرائض (الصلوات اليومية)" },
@@ -900,6 +910,8 @@
             pdfPageGroup: 2,
             sections: [
                 {
+                    heading: "• تقارير الطاعات المتعلقة بحق الله عز وجل:",
+                    headingClass: "m-head",
                     sectionTitle: "جـ. ورد المحاسبة على الطاعات القلبية",
                     secKey: "h",
                     items: [
@@ -917,6 +929,8 @@
             pdfPageGroup: 3,
             sections: [
                 {
+                    heading: "• تقارير الطاعات المتعلقة بحق الله عز وجل:",
+                    headingClass: "m-head",
                     sectionTitle: "د. حسن السمت",
                     secKey: "sm",
                     items: [
@@ -953,6 +967,8 @@
             pdfPageGroup: 4,
             sections: [
                 {
+                    heading: "• تقارير الطاعات المتعلقة بحق الله عز وجل:",
+                    headingClass: "m-head",
                     sectionTitle: "هـ. طلب العلم",
                     secKey: "e",
                     items: [
@@ -965,6 +981,8 @@
                     ]
                 },
                 {
+                    heading: "• تقارير الطاعات المتعلقة بحق الله عز وجل:",
+                    headingClass: "m-head",
                     sectionTitle: "و. الدعوة",
                     secKey: "d",
                     items: [
@@ -981,6 +999,8 @@
             pdfPageGroup: 5,
             sections: [
                 {
+                    heading: "• تقارير الطاعات المتعلقة بحق الله عز وجل:",
+                    headingClass: "m-head",
                     sectionTitle: "ز. الجهاد",
                     secKey: "j",
                     items: [
@@ -994,14 +1014,22 @@
                     ]
                 },
                 {
-                    sectionTitle: "تقارير الطاعات المتعلقة بحق الخلق (حلقة الترابط)",
+                    heading: "تقارير الطاعات المتعلقة بحق الخلق",
                     secKey: "k",
+                    idStart: 1,
+                    singleColumn: "بفضل الله تم / لم يتم",
                     items: [
-                        "1. عدم قطع صلة الرحم إلا إذا تعارضت مع مراد الله عز وجل",
-                        { title: "2. حضور حلقة الترابط كاملة أو إرسال عذر معتبر", type: "weekly" },
-                        { title: "3. الالتزام بموعد حلقة الترابط أو إرسال عذر معتبر", type: "weekly" },
-                        { title: "4. التفاعل مع بنود وفقرات حلقة الترابط", type: "weekly" },
-                        { title: "5. كتابة المستفاد من حلقة الترابط", type: "weekly" }
+                        { title: "1. حضور حلقة الترابط كاملة أو إرسال عذر معتبر", type: "weekly" },
+                        { title: "2. الالتزام بموعد حلقة الترابط أو إرسال عذر معتبر", type: "weekly" },
+                        { title: "3. التفاعل مع بنود وفقرات حلقة الترابط", type: "weekly" },
+                        { title: "4. كتابة المستفاد من حلقة الترابط", type: "weekly" }
+                    ]
+                },
+                {
+                    secKey: "k",
+                    itemLabel: "البند",
+                    items: [
+                        "عدم قطع صلة الرحم إلا إذا تعارضت مع مراد الله عز وجل"
                     ]
                 }
             ]
@@ -1017,21 +1045,16 @@
             
             group.sections.forEach(sec => {
                 html += `
+                    ${sec.heading ? `<h3 class="${sec.headingClass || 'group-title'}">${sec.heading}</h3>` : ''}
                     <div class="table-responsive">
-                        <table>
+                        <table data-heading="${sec.heading || ''}" data-heading-class="${sec.headingClass || 'group-title'}">
                             <thead>
+                                ${sec.sectionTitle ? `<tr><th colspan="8" class="section-header">${sec.sectionTitle}</th></tr>` : ''}
                                 <tr>
-                                    <th colspan="8" class="section-header">${sec.sectionTitle}</th>
-                                </tr>
-                                <tr>
-                                    <th class="item-col">البنود / العبادات</th>
-                                    <th class="day-col">السبت</th>
-                                    <th class="day-col">الأحد</th>
-                                    <th class="day-col">الإثنين</th>
-                                    <th class="day-col">الثلاثاء</th>
-                                    <th class="day-col">الأربعاء</th>
-                                    <th class="day-col">الخميس</th>
-                                    <th class="day-col">الجمعة</th>
+                                    <th class="item-col">${sec.singleColumn ? 'البنود' : (sec.itemLabel || 'البنود / العبادات')}</th>
+                                    ${sec.singleColumn
+                                        ? `<th colspan="7">${sec.singleColumn}</th>`
+                                        : ['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].map(d => `<th class="day-col">${d}</th>`).join('')}
                                 </tr>
                             </thead>
                             <tbody>
@@ -1054,7 +1077,7 @@
                     } 
 
                     if (isWeekly) {
-                        const cellId = `${sec.secKey}_${idx}_weekly`;
+                        const cellId = `${sec.secKey}_${idx + (sec.idStart || 0)}_weekly`;
                         html += `<tr><td class="item-name">${nameHtml}</td><td colspan="7" class="single-weekly-cell" data-sec="${sec.secKey}" data-id="${cellId}" onclick="toggleWeeklyCell(this)"></td></tr>`;
                     } else {
                         html += `<tr><td class="item-name">${nameHtml}</td>`;
@@ -1262,7 +1285,7 @@
         const week = document.getElementById('weekNumber').value.trim();
         const tables = Array.from(document.querySelectorAll('#tablesContainer table'));
         // الأقسام اللي في كل صفحة: ٤ و٥ مع بعض، و٦ و٧ مع بعض
-        const groups = [[0], [1], [2], [3, 4], [5, 6]];
+        const groups = [[0], [1], [2], [3, 4], [5, 6, 7]];
         return groups.map((group, index) => {
             const page = document.createElement('div');
             page.className = 'pdf-page';
@@ -1276,6 +1299,12 @@
                 const table = document.createElement('table');
                 table.innerHTML = '<colgroup><col style="width:44%">' + '<col style="width:8%">'.repeat(7) + '</colgroup><tbody></tbody>';
                 Array.from(tables[n].rows).forEach(r => table.tBodies[0].appendChild(r.cloneNode(true)));
+                if (tables[n].dataset.heading) {
+                    const title = document.createElement('h3');
+                    title.className = tables[n].dataset.headingClass;
+                    title.textContent = tables[n].dataset.heading;
+                    page.querySelector('.pdf-content').appendChild(title);
+                }
                 page.querySelector('.pdf-content').appendChild(table);
             });
             holder.appendChild(page);

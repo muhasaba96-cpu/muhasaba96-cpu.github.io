@@ -1,7 +1,7 @@
 const reportsData = [
             {
                 id: "walidain",
-                title: "1. تقرير حسن الخلق مع الوالدين",
+                title: "أ. تقرير حسن الخلق مع الوالدين",
                 items: [
                     "الإحسان إليهما بالقول والفعل",
                     "خفض الجناح لهما بالتواضع في التعامل",
@@ -23,7 +23,7 @@ const reportsData = [
             },
             {
                 id: "zwaj",
-                title: "2. تقرير حسن الخلق مع الزوج",
+                title: "ب. تقرير حسن الخلق مع الزوج",
                 items: [
                     "تنظيف البيت وتعطيره خاصة قبل مجيء الزوج",
                     "إعداد الطعام وتجهيزه قبل مجيئه",
@@ -37,12 +37,14 @@ const reportsData = [
                     "الصبر عليه والمواساة له",
                     "تجنب مناقشته عند غضبه",
                     "عدم الخروج من البيت إلا بإذنه \" إلا إذا أعطاك إذن عام \"",
-                    "الإعتناء بمظهر الأولاد وصحتهم النفسية والبدنية"
-                ]
+                    "الإعتناء بمظهر الأولاد وصحتهم النفسية والبدنية",
+            "إتمام المطلوب من قناة ( طريقنا لبيوت مستقرة)"
+        ],
+        note: '" مع سؤال الله تعالى أن يرزقكِ فقه التعامل الذي يساعدك على التحرك بسهولة وحكمة حتى تتحقق الأهداف المطلوبة في الوقت المطلوب ودون إضاعة أي من الحقوق"'
             },
             {
                 id: "raia",
-                title: "3. تقرير الأمانة مع الرعية (الأبناء)",
+                title: "ج. تقرير الأمانة مع الرعية (الأبناء)",
                 items: [
                     "صلاة الفروض في المسجد للذكور",
                     "كمال حجاب الإناث في الخارج",
@@ -53,8 +55,9 @@ const reportsData = [
                     "عدم تقديم دنیا الأبناء على دينهم",
                     "عدم شتم الأبناء أو السماح بشتم بعضهم بعضا",
                     "عمل دروس للأبناء (لا تقل عن 3 ساعات) خلال الأسبوع",
-                    "الاهتمام بالضروري في دنياهم (الصحة النفسية – التغذية – العلاج)"
-                ]
+                    "الاهتمام بالضروري في دنياهم (الصحة النفسية – التغذية – العلاج)",
+            "عدم إلحاق الأذى البدني بهم عند العقاب ( كالضرب على الوجه أو الأماكن التي تسبب ضرر بدني)"
+        ]
             }
         ];
 
@@ -87,6 +90,20 @@ function mTable(report) {
     return table;
 }
 
+function mNote(text) {
+    const p = document.createElement('p');
+    p.className = 'm-note';
+    p.textContent = text;
+    return p;
+}
+
+function mHeading() {
+    const h = document.createElement('h3');
+    h.className = 'm-head';
+    h.textContent = '• تقارير الطاعات المتعلقة بحق الخلق:';
+    return h;
+}
+
 function mRender() {
     const box = document.getElementById('mTables');
     box.innerHTML = '';
@@ -94,7 +111,9 @@ function mRender() {
         const wrap = document.createElement('div');
         wrap.className = 'table-responsive';
         wrap.appendChild(mTable(report));
+        box.appendChild(mHeading());
         box.appendChild(wrap);
+        if (report.note) box.appendChild(mNote(report.note));
     });
 }
 
@@ -115,14 +134,14 @@ async function exportMuamalat() {
             const page = document.createElement('div');
             page.className = 'pdf-page land';
             page.innerHTML = '<div class="pdf-body"><div class="pdf-content"></div></div><div class="pdf-foot"></div>';
-                page.insertAdjacentHTML('afterbegin', '<div class="pdf-head"><b>تقارير المعاملات</b><div class="m-info"><div><i>اسم الطالبة:</i><em></em></div><div><i>التاريخ:</i><em></em></div><div><i>رقم الأسبوع:</i><em></em></div></div></div>');
-            if (index > 0) page.querySelector('.pdf-head b').remove();
+                page.insertAdjacentHTML('afterbegin', '<div class="pdf-head"><div class="m-info"><div><i>اسم الطالبة:</i><em></em></div><div><i>التاريخ:</i><em></em></div><div><i>رقم الأسبوع:</i><em></em></div></div></div>');
                 const fields = page.querySelectorAll('.m-info em');
                 fields[0].textContent = name || '........';
                 fields[1].textContent = date || '........';
                 fields[2].textContent = week || '........';
             page.querySelector('.pdf-foot').textContent = (index + 1) + ' / ' + reportsData.length;
-            page.querySelector('.pdf-content').appendChild(mTable(report));
+            page.querySelector('.pdf-content').append(mHeading(), mTable(report));
+            if (report.note) page.querySelector('.pdf-content').appendChild(mNote(report.note));
             holder.appendChild(page);
             return page;
         }));
